@@ -55,4 +55,3 @@ reset.addEventListener("click", () => {
   gameOver = false;
   status.textContent = "Next: X";
 });
- 
