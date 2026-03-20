@@ -1,6 +1,7 @@
 let boxes = document.querySelectorAll(".box");
 let board = document.getElementById("board");
 let reset = document.getElementById("reset");
+let status = document.getElementById("status");
 let turn = true;
 let gameOver = false;
 
@@ -14,8 +15,6 @@ const winningCombinations = [
   [0, 4, 8],
   [2, 4, 6],
 ];
-
-const status = document.getElementById("status");
 
 const checkWin = () => {
   const values = Array.from(boxes).map((box) => box.textContent.trim());
@@ -32,8 +31,12 @@ const checkWin = () => {
   if (values.every((v) => v !== "")) {
     gameOver = true;
     status.textContent = "Tie!";
+  } else {
+    status.textContent = `Next: ${turn ? 'X' : 'O'}`;
   }
 };
+
+status.textContent = "Next: X";
 
 boxes.forEach((box) => {
   box.addEventListener("click", () => {
@@ -48,7 +51,8 @@ boxes.forEach((box) => {
 
 reset.addEventListener("click", () => {
   boxes.forEach((box) => (box.textContent = ""));
-  status.textContent = "";
   turn = true;
   gameOver = false;
+  status.textContent = "Next: X";
 });
+ 
